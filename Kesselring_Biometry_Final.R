@@ -22,6 +22,7 @@ library(dplyr)
 library(ggplot2)
 library(lme4)
 library(bbmle)
+library(optimx)
 
 # Load and clean data ------------------------------------------------------------------------------------------------------------------------------------------
 anoles <- read_excel("Anole Data Master Sheet.xlsx")
@@ -60,13 +61,17 @@ table(anoles$Site_Class, anoles$Site_ID)
 #   The anoles are sexually dimorphic (males larger), so using sex may detect size-related exposure beyond just SVL.
 
 prevalence1_glmm <- glmer(Ro_Visual ~ Site_Class + (1 | Site_ID),
-                    family = binomial, data = anoles)
+                    family = binomial, data = anoles, control = glmerControl(optimizer= "optimx",
+                                                                             optCtrl  = list(method = "L-BFGS-B")))
 prevalence2_glmm <- glmer(Ro_Visual ~ Site_Class + SVL + (1 | Site_ID),
-                    family = binomial, data = anoles)
-prevalence3_glmm <- glmer(Ro_Visual ~ Site_Class + SVL + Sex + (1 | Site_ID),
-                    family = binomial, data = anoles)
+                    family = binomial, data = anoles, control = glmerControl(optimizer= "optimx",
+                                                                             optCtrl  = list(method = "L-BFGS-B")))
+prevalence3_glmm <- glmer(Ro_Visual ~ Site_Class + Sex + (1 | Site_ID),
+                    family = binomial, data = anoles, control = glmerControl(optimizer= "optimx",
+                                                                             optCtrl  = list(method = "L-BFGS-B")))
 prevalence4_glmm <- glmer(Ro_Visual ~ Site_Class * SVL + Sex + (1 | Site_ID),
-                    family = binomial, data = anoles)
+                    family = binomial, data = anoles, control = glmerControl(optimizer= "optimx",
+                                                                             optCtrl  = list(method = "L-BFGS-B")))
 
 # Compare models with AIC.
 AICtab(prevalence1_glmm, prevalence2_glmm, prevalence3_glmm, prevalence4_glmm)
