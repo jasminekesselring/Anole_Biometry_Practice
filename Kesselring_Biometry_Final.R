@@ -60,20 +60,29 @@ table(anoles$Site_Class, anoles$Site_ID)
 #   Why consider sex as a variable in these models? 
 #   The anoles are sexually dimorphic (males larger), so using sex may detect size-related exposure beyond just SVL.
 
-prevalence1_glmm <- glmer(Ro_Visual ~ Site_Class + (1 | Site_ID),
+prevalence1 <- glmer(Ro_Visual ~ Site_Class + (1 | Site_ID),
                     family = binomial, data = anoles, control = glmerControl(optimizer= "optimx",
                                                                              optCtrl  = list(method = "L-BFGS-B")))
-prevalence2_glmm <- glmer(Ro_Visual ~ Site_Class + SVL + (1 | Site_ID),
+prevalence2 <- glmer(Ro_Visual ~ Site_Class + SVL + (1 | Site_ID),
                     family = binomial, data = anoles, control = glmerControl(optimizer= "optimx",
                                                                              optCtrl  = list(method = "L-BFGS-B")))
-prevalence3_glmm <- glmer(Ro_Visual ~ Site_Class + Sex + (1 | Site_ID),
+prevalence3 <- glmer(Ro_Visual ~ Site_Class + SVL + Sex + (1 | Site_ID),
                     family = binomial, data = anoles, control = glmerControl(optimizer= "optimx",
                                                                              optCtrl  = list(method = "L-BFGS-B")))
-prevalence4_glmm <- glmer(Ro_Visual ~ Site_Class * SVL + Sex + (1 | Site_ID),
+prevalence4 <- glmer(Ro_Visual ~ Site_Class * SVL + Sex + (1 | Site_ID),
                     family = binomial, data = anoles, control = glmerControl(optimizer= "optimx",
                                                                              optCtrl  = list(method = "L-BFGS-B")))
+# Default optimizer resulted in all models failing to converge. 
+# Swapped optimizer to L-BFGS-B within optimx to allow for at least prevalence1 and prevalence2 to converge successfully. 
 
-# Compare models with AIC.
-AICtab(prevalence1_glmm, prevalence2_glmm, prevalence3_glmm, prevalence4_glmm)
 
-
+# Model comparison ---------------------------------------------------------------------------------------------------------------------------------------------
+#   Compare models with AIC. 
+#   Models prevalence3 and prevalence4 ran, but both fail to converge regardless of optimizer choice. 
+#   The values for prevalence3 and prevalence4 are therefore untrustworthy. So, we'll only compare prevalence1 and prevalence2. 
+AICtab(prevalence1, prevalence2)
+#   Model prevalence2 has the better AIC score, and makes sense biologically.
+#   Along with the consideration for site class, it's important to control for body size.
+#   Larger lizards are able to eat larger prey, and eat more frequently. 
+#   Large lizards are also generally older, and therefore have had more time to eat an infected prey item. 
+summary(prevalence2)
