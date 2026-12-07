@@ -180,3 +180,7 @@ citation("dplyr")
 citation("ggplot2")
 citation("readxl")
 sessionInfo()
+
+# AI use declaration----------------------------------------------------------------------------------------------------------------------------------------------------------------
+#   Artificial intelligence declaration: The use of artificial intelligence for this assignment was employed for assistance with the following tasks: 
+#   Code debugging, figure beautification, interpreting some statistical outputs (e. g. ORs, CIs), and for checking model calibration. 
