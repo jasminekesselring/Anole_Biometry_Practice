@@ -172,5 +172,11 @@ ggplot(grid2, aes(x = SVL, y = prob, fill = Site_Class)) +
        caption = "Band = 95% CI for population-level predictions; points jittered for visibility.") +
   theme_minimal()
 
-# R and package versions----------------------------------------------------------------------------------------------------------------------------------------
+# Citations, R version, and package versions----------------------------------------------------------------------------------------------------------------------------------------
+citation()
+citation("lme4")
+citation("bbmle")
+citation("dplyr")
+citation("ggplot2")
+citation("readxl")
 sessionInfo()
